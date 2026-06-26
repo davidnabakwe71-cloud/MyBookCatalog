@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="10dp"
+        app:strokeWidth="0dp">
+
+        <FrameLayout
+            android:id="@+id/layoutCover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/primary">
+
+            <!-- Dynamic patterns updated for graded look -->
+            <View
+                android:id="@+id/viewPattern1"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="20dp"
+                android:alpha="0.1"
+                android:background="@color/white" />
+
+            <View
+                android:id="@+id/viewPattern2"
+                android:layout_width="40dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:layout_marginEnd="20dp"
+                android:alpha="0.08"
+                android:background="@color/white" />
+
+            <!-- Elegant Genre Badge -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                app:cardBackgroundColor="#26000000"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+                <TextView
+                    android:id="@+id/textViewCoverGenre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="9sp"
+                    android:letterSpacing="0.1"
+                    android:textStyle="bold"
+                    android:text="GENRE" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp">
+
+                <TextView
+                    android:id="@+id/textViewCoverTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:shadowColor="#33000000"
+                    android:shadowDx="2"
+                    android:shadowDy="2"
+                    android:shadowRadius="4"
+                    android:textSize="18sp"
+                    android:lineSpacingMultiplier="0.9"
+                    android:letterSpacing="-0.01"
+                    android:textStyle="bold"
+                    android:text="Book Title" />
+
+                <View
+                    android:id="@+id/divider"
+                    android:layout_width="50dp"
+                    android:layout_height="2dp"
+                    android:layout_marginVertical="16dp"
+                    android:background="@color/white"
+                    android:alpha="0.8" />
+
+                <TextView
+                    android:id="@+id/textViewCoverAuthor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:alpha="0.8"
+                    android:textSize="13sp"
+                    android:textStyle="italic"
+                    android:text="Author Name" />
+
+            </LinearLayout>
+
+            <!-- Book Spine Shadow for Depth -->
+            <View
+                android:layout_width="18dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/spine_gradient" />
+
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

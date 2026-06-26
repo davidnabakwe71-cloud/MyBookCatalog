@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Book 1: Red/Orange (Left) -->
+    <path
+        android:fillColor="#FF7043"
+        android:pathData="M25,45h10v35h-10z" />
+    <path
+        android:fillColor="#E64A19"
+        android:pathData="M25,45h10v2h-10z" />
+
+    <!-- Book 2: Blue (Middle, Taller) -->
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M37,38h14v42h-14z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M37,38h14v2h-14z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:alpha="0.3"
+        android:pathData="M40,45h8v2h-8zM40,52h8v2h-8zM40,59h8v2h-8z" />
+
+    <!-- Book 3: Green (Right) -->
+    <path
+        android:fillColor="#26A69A"
+        android:pathData="M53,45h10v35h-10z" />
+    <path
+        android:fillColor="#00796B"
+        android:pathData="M53,45h10v2h-10z" />
+
+    <!-- Book 4: Leaning Tan/Beige -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M65,48 L78,80 L68,80 L55,48 Z" />
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M65,48 L67,52 L57,52 L55,48 Z" />
+
+</vector>

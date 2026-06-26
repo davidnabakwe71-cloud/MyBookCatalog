@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/header_gradient"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:title="My Library"
+                app:titleCentered="true"
+                app:titleTextColor="@color/white"
+                app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+
+            <!-- Search Bar Inside Gradient -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/searchLayout"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="8dp"
+                app:boxBackgroundColor="#33FFFFFF"
+                app:boxStrokeColor="@color/white"
+                app:hintEnabled="false"
+                app:startIconDrawable="@android:drawable/ic_menu_search"
+                app:startIconTint="@color/white">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/searchEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Search books..."
+                    android:textColor="@color/white"
+                    android:textColorHint="#CCFFFFFF"
+                    android:inputType="text"
+                    android:paddingVertical="12dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Category Icons as Genre Filters - Now on a clean surface -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:background="@color/surface">
+
+            <LinearLayout
+                android:id="@+id/categoryContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <!-- ALL -->
+                <LinearLayout
+                    android:id="@+id/btnCatAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="16dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catAll"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/primary"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="ALL" android:textColor="@color/white" android:textStyle="bold" android:textSize="12sp"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Thriller -->
+                <LinearLayout
+                    android:id="@+id/btnCatThriller"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="16dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catThriller"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/cat_books"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_agenda" app:tint="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelThriller" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thriller" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Fiction -->
+                <LinearLayout
+                    android:id="@+id/btnCatFiction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="16dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catFiction"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/cat_folder"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_save" app:tint="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelFiction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fiction" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Fantasy -->
+                <LinearLayout
+                    android:id="@+id/btnCatFantasy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="16dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catFantasy"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/cat_star"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@android:drawable/btn_star_big_on" app:tint="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelFantasy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fantasy" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Business -->
+                <LinearLayout
+                    android:id="@+id/btnCatBusiness"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="16dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catBusiness"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/cat_cloud"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_upload" app:tint="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelBusiness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Business" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Self-Help -->
+                <LinearLayout
+                    android:id="@+id/btnCatSelfHelp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/catSelfHelp"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        app:cardBackgroundColor="@color/cat_bag"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:strokeWidth="0dp">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_view" app:tint="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView android:id="@+id/labelHealth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Self-Help" android:textSize="11sp" android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textStyle="bold"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/surface_variant" />
+
+        <!-- Filter / Sort Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp"
+            android:background="@color/surface">
+
+            <TextView
+                android:id="@+id/currentFilterText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All Books"
+                android:textColor="@color/primary"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold"
+                android:gravity="center_vertical"
+                app:drawableStartCompat="@android:drawable/ic_menu_sort_alphabetically"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="8dp"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/layoutToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:checkedButton="@+id/btnGrid"
+                app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGrid"
+                    style="@style/Widget.Material3.Button.Icon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:padding="0dp"
+                    app:icon="@android:drawable/ic_dialog_dialer"
+                    app:iconTint="@color/primary" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnList"
+                    style="@style/Widget.Material3.Button.Icon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:padding="0dp"
+                    app:icon="@android:drawable/ic_menu_sort_by_size"
+                    app:iconTint="@color/primary" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+        </LinearLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="10dp"
+        android:paddingBottom="20dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
